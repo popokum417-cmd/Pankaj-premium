@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pankaj Premium</title>
+<style>
+body {
+  margin:0;
+  background:#101020;
+  color:white;
+  font-family:Arial;
+  padding:25px;
+}
+.box {
+  max-width:500px;
+  margin:50px auto;
+  background:#202039;
+  padding:25px;
+  border-radius:18px;
+}
+h1 {color:#c5a4ff;text-align:center}
+input,button {
+  width:100%;
+  padding:14px;
+  margin-top:15px;
+  box-sizing:border-box;
+  border-radius:9px;
+  border:0;
+  font-size:16px;
+}
+button {
+  background:#8b5cf6;
+  color:white;
+  font-weight:bold;
+}
+p {color:#ddd;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>👑 Pankaj Premium</h1>
+<p>Instagram Profile Analyzer</p>
+
+<input id="username"
+placeholder="Enter Instagram Username">
+
+<button onclick="analyze()">Analyze Profile</button>
+
+<div id="result"></div>
+</div>
+
+<script>
+function analyze() {
+ let user = document.getElementById("username")
+ .value.trim().replace(/^@/, "");
+
+ if(!/^[a-zA-Z0-9._]{1,30}$/.test(user)) {
+  alert("Please enter a valid username");
+  return;
+ }
+
+ document.getElementById("result").innerHTML =
+ `<p>Profile: @${user}</p>
+ <p>Real-time insights require authorized Instagram API access.</p>
+ <button onclick="window.open('https://www.instagram.com/${user}/','_blank')">
+ Open Instagram Profile
+ </button>`;
+}
+</script>
+</body>
+</html>
